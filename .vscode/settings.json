@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^python3 - << 'PYEOF'\nwith open\\('/home/murtaza/wetarseel-mock/billing\\.html', 'r'\\) as f:\n    content = f\\.read\\(\\)\n\nprint\\(\"REMOVED_START at char:\", content\\.find\\('<!-- REMOVED_START -->'\\)\\)\nprint\\(\"Overage notice at char:\", content\\.find\\('<!-- Overage notice -->'\\)\\)\nprint\\(\"Customer Usage at char:\", content\\.find\\('<!-- Customer Usage -->'\\)\\)\nprint\\(\"Template Usage at char:\", content\\.find\\('<!-- ── Template Usage Section ── -->'\\)\\)\nprint\\(\"Total length:\", len\\(content\\)\\)\nPYEOF$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

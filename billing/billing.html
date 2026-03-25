@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeTarseel – Billing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { DEFAULT: '#0e5c32', light: '#16a34a', bg: '#f5eee9' }
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-active  { background: #0e5c32; color: #fff; }
+    .nav-inactive { color: rgba(255,255,255,0.55); }
+    .nav-hover:hover { background: #27272a; }
+    .progress-bar { transition: width 0.4s ease; }
+    /* shadcn badge styles */
+    .badge-green  { background:#dcfce7; color:#166534; border:1px solid #bbf7d0; }
+    .badge-yellow { background:#fef9c3; color:#854d0e; border:1px solid #fef08a; }
+    .badge-red    { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+    .badge-blue   { background:#dbeafe; color:#1e40af; border:1px solid #bfdbfe; }
+    .badge-gray   { background:#f4f4f5; color:#3f3f46; border:1px solid #e4e4e7; }
+    /* shadcn button */
+    .btn-primary { background:#0e5c32; color:#fff; transition:background 0.15s ease; }
+    .btn-primary:hover { background:#16a34a; }
+    .link-primary { color:#0e5c32; }
+    .link-primary:hover { color:#16a34a; text-decoration:underline; }
+    /* shadcn trend badges */
+    .trend-up   { background:#f0fdf4; color:#16a34a; font-weight:600; border:1px solid #bbf7d0; }
+    .trend-warn { background:#fffbeb; color:#b45309; font-weight:600; border:1px solid #fef08a; }
+    .trend-down { background:#fef2f2; color:#dc2626; font-weight:600; border:1px solid #fecaca; }
+    /* shadcn card */
+    .stat-card { background:#fff; border-radius:0.75rem; border:1px solid #e4e4e7; padding:1.5rem; box-shadow:0 1px 2px 0 rgba(0,0,0,0.05); transition:box-shadow 0.15s ease; }
+    .stat-card:hover { box-shadow:0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05); }
+  </style>
+</head>
+<body class="overflow-hidden h-screen flex" style="background:#f5eee9">
+
+  <!-- ════════════════════ APP SHELL ════════════════════ -->
+
+  <!-- Left App Sidebar (icon nav — matches real app) -->
+  <div class="h-full bg-zinc-950 hidden md:flex flex-col items-center w-20 py-6 space-y-6 overflow-y-auto hide-scrollbar shrink-0">
+    <!-- Logo -->
+    <div class="flex flex-col items-center space-y-1">
+      <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-xs" style="color:#0e5c32">WT</div>
+    </div>
+
+    <!-- Nav icons -->
+    <nav class="flex flex-col items-center space-y-2 w-full px-2">
+      <!-- Dashboard -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="text-[10px]">Dashboard</span>
+      </a>
+      <!-- Conversations -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="text-[10px]">Chats</span>
+      </a>
+      <!-- Campaigns -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span class="text-[10px]">Campaigns</span>
+      </a>
+      <!-- Billing (active) -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-active text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span class="text-[10px]">Billing</span>
+      </a>
+      <!-- Settings -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="text-[10px]">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main area -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between px-6 py-3 border-b bg-white shrink-0">
+      <div class="flex items-center space-x-2">
+        <span class="text-sm font-semibold text-zinc-800">WeTarseel Official</span>
+        
+      </div>
+      <div class="flex items-center space-x-3">
+        <!-- Quality badge -->
+        <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Quality: Green</span>
+        <!-- Avatar -->
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-white" style="background:#0e5c32">AC</div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="px-6 py-2.5 border-b bg-white shrink-0 flex items-center space-x-1.5 text-xs text-zinc-400">
+      <a href="#" class="hover:text-zinc-700 transition-colors">Home</a>
+      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="#" class="hover:text-zinc-700 transition-colors">Acme Corp</a>
+      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="text-zinc-700 font-medium">Billing</span>
+    </div>
+
+    <!-- Content: Billing Sidebar + Panel -->
+    <div class="flex flex-1 overflow-hidden">
+
+      <!-- ── Billing Left Nav ── -->
+      <aside class="w-52 shrink-0 border-r bg-white overflow-y-auto hide-scrollbar py-4 px-2 space-y-1" style="border-color:#e8ddd5">
+        <p class="text-[10px] uppercase font-semibold px-3 mb-2 tracking-wider text-zinc-400">Navigation</p>
+
+        <button onclick="showTab('usage')" id="tab-btn-usage"
+          class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors btn-primary">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+          <span>Billing Usage</span>
+        </button>
+
+        <button onclick="showTab('subscription')" id="tab-btn-subscription"
+          class="w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-zinc-500 hover:bg-stone-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span>Subscription</span>
+        </button>
+      </aside>
+
+      <!-- ── Right Panel ── -->
+      <main class="flex-1 overflow-y-auto p-6 hide-scrollbar" style="background:#f5eee9">
+
+        <!-- ══════════════ BILLING USAGE TAB ══════════════ -->
+        <div id="tab-usage" class="space-y-6">
+
+          <!-- Page title + period selector -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-lg font-semibold text-zinc-900">Billing Usage</h1>
+              <p class="text-sm text-zinc-500 mt-0.5">Overview of your resource consumption this billing cycle.</p>
+            </div>
+            <div class="flex items-center space-x-2">
+              <select class="text-sm border border-zinc-200 rounded-md px-3 py-1.5 bg-white text-zinc-700 focus:outline-none focus:ring-2 focus:ring-zinc-900">
+                <option>March 2026</option>
+                <option>February 2026</option>
+                <option>January 2026</option>
+              </select>
+              <button class="text-sm text-white px-4 py-1.5 rounded-md btn-primary">Export CSV</button>
+            </div>
+          </div>
+
+          <!-- Summary stat cards -->
+          <div class="max-w-xl  mx-auto w-full space-y-4">
+            <a href="contacts-usage.html" class="stat-card block cursor-pointer transition-all max-h-full" style="text-decoration:none">
+              <div class="flex items-start justify-between mb-3">
+                <p class="text-xs text-zinc-400 font-medium tracking-wide">Contacts</p>
+                <span class="trend-up text-[11px] px-2 py-0.5 rounded-full">↑ 8% vs Feb</span>
+              </div>
+              <p class="text-2xl font-bold text-zinc-900">12,480</p>
+              <p class="text-xs text-zinc-400 mt-1">2,520 remaining · 15k limit</p>
+              <div class="mt-4 h-1.5 rounded-full bg-zinc-100 overflow-hidden">
+                <div class="h-full rounded-full progress-bar" style="width:83%;background:#0e5c32"></div>
+              </div>
+              <div class="flex justify-between mt-2">
+                <p class="text-xs text-zinc-400">83% used</p>
+                <p class="text-xs font-medium" style="color:#0e5c32">View details →</p>
+              </div>
+            </a>
+
+            <a href="template-usage.html" class="stat-card block cursor-pointer transition-all" style="text-decoration:none">
+              <div class="flex items-start justify-between mb-3">
+                <p class="text-xs text-zinc-400 font-medium tracking-wide">Template Messages</p>
+                <span class="trend-warn text-[11px] px-2 py-0.5 rounded-full">↑ 31% vs Feb</span>
+              </div>
+              <p class="text-2xl font-bold text-zinc-900">87,312</p>
+              <p class="text-xs text-zinc-400 mt-1">12,688 remaining · 100k limit</p>
+              <div class="mt-4 h-1.5 rounded-full bg-zinc-100 overflow-hidden">
+                <div class="h-full rounded-full progress-bar" style="width:87%;background:#f59e0b"></div>
+              </div>
+              <div class="flex justify-between mt-2">
+                <p class="text-xs text-amber-500 font-medium">87% — near limit</p>
+                <p class="text-xs font-medium" style="color:#d97706">View details →</p>
+              </div>
+            </a>
+
+            <div class="stat-card">
+              <div class="flex items-start justify-between mb-3">
+                <p class="text-xs text-zinc-400 font-medium tracking-wide">AI Agents</p>
+                <span class="badge-blue text-[11px] px-2 py-0.5 rounded-full font-medium">Active</span>
+              </div>
+              <div class="flex items-end gap-2">
+                <p class="text-2xl font-bold text-zinc-900">3</p>
+                <p class="text-base font-medium text-zinc-400 mb-0.5">/ 4 agents</p>
+              </div>
+              <p class="text-xs text-zinc-400 mt-1">1 slot available on your plan</p>
+              <!-- Agent slot pips -->
+              
+            </div>
+
+            <!-- AI Powered Features card -->
+            <div class="stat-card">
+              <div class="flex items-start justify-between mb-4">
+                <div>
+                  <p class="text-xs text-zinc-400 font-medium tracking-wide">AI Powered</p>
+                  <p class="text-[11px] text-zinc-300 mt-0.5">Plan features</p>
+                </div>
+                <div class="w-7 h-7 rounded-lg flex items-center justify-center" style="background:#f5f3ff">
+                  <svg class="w-4 h-4" style="color:#7c3aed" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 16v-4m0 0V6m0 6h4m-4 0H8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" opacity=".2"/><path d="M9.5 9.5 12 7l2.5 2.5M14.5 14.5 12 17l-2.5-2.5"/></svg>
+                </div>
+              </div>
+              <!-- Audio Transcript row -->
+              <div class="flex items-center justify-between py-2.5 border-b border-zinc-100">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-7 h-7 rounded-md bg-violet-50 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-violet-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium text-zinc-700">Audio Transcript</p>
+                    <p class="text-[10px] text-zinc-400">Voice-to-text for chats</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+                  <span class="text-[11px] font-semibold text-emerald-600">Active</span>
+                </div>
+              </div>
+              <!-- AI Agent row -->
+              <div class="flex items-center justify-between pt-2.5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-7 h-7 rounded-md bg-zinc-100 flex items-center justify-center shrink-0">
+                    <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-medium text-zinc-400">AI Agent</p>
+                    <p class="text-[10px] text-zinc-300">Automated conversations</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-300 inline-block"></span>
+                  <span class="text-[11px] font-semibold text-zinc-400">Inactive</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- API Requests card -->
+            <a href="api-requests-usage.html" class="stat-card block cursor-pointer transition-all" style="text-decoration:none">
+              <div class="flex items-start justify-between mb-3">
+                <p class="text-xs text-zinc-400 font-medium tracking-wide">API Requests</p>
+                <span class="text-[11px] px-2 py-0.5 rounded-full font-semibold" style="background:#eef2ff;color:#4338ca;">↑ 12% vs Feb</span>
+              </div>
+              <p class="text-2xl font-bold text-zinc-900">5,200</p>
+              <p class="text-xs text-zinc-400 mt-1">2,300 remaining · 7.5k limit</p>
+              <div class="mt-4 h-1.5 rounded-full bg-zinc-100 overflow-hidden">
+                <div class="h-full rounded-full progress-bar" style="width:69%;background:#6366f1"></div>
+              </div>
+              <div class="flex justify-between mt-2">
+                <p class="text-xs text-zinc-400">69% used</p>
+                <p class="text-xs font-medium" style="color:#6366f1">View details →</p>
+              </div>
+            </a>
+
+          </div>
+
+          <!-- Overage notice -->
+          <div class="flex items-start justify-between gap-4 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4">
+            <div class="flex items-start space-x-3">
+              <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-semibold text-amber-900">You're close to your template message limit</p>
+                <p class="text-xs text-amber-700 mt-1 leading-relaxed">87% of 100,000 messages used this cycle. Overages are billed at $0.005 per message after the limit.</p>
+              </div>
+            </div>
+            <a href="#" class="shrink-0 text-xs font-semibold text-white px-3 py-1.5 rounded-md" style="background:#d97706">Upgrade Plan</a>
+          </div>
+
+        </div><!-- /tab-usage -->
+
+
+        <!-- ══════════════ SUBSCRIPTION TAB ══════════════ -->
+        <div id="tab-subscription" class="space-y-6 hidden">
+          <div class="max-w-2xl mx-auto space-y-6">
+
+          <!-- Page title -->
+          <div class="flex items-center justify-between">
+            <div>
+              <h1 class="text-lg font-semibold text-zinc-900">Subscription</h1>
+              <p class="text-sm text-zinc-500 mt-0.5">Manage your plan, payment method, and invoices.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <!-- Prototype state switcher -->
+              <div class="flex items-center gap-1 bg-zinc-100 rounded-lg p-1 text-xs font-medium">
+                <button onclick="setSubState('active')" id="sub-state-active"
+                  class="px-3 py-1 rounded-md transition-colors bg-white text-zinc-800 shadow-sm">
+                  Active
+                </button>
+                <button onclick="setSubState('failed')" id="sub-state-failed"
+                  class="px-3 py-1 rounded-md transition-colors text-zinc-500 hover:text-zinc-700">
+                  Payment Failed
+                </button>
+              </div>
+              <button class="text-sm text-white px-4 py-1.5 rounded-md btn-primary">Manage in Stripe Portal</button>
+            </div>
+          </div>
+
+          <!-- ── ACTIVE STATE ── -->
+          <div id="sub-view-active" class="space-y-6">
+
+          <!-- Current plan card -->
+          <div class="bg-white rounded-xl border border-zinc-200 shadow-sm p-6 flex items-center justify-between gap-4 flex-wrap">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="text-base font-bold text-zinc-900">Growth Plan</span>
+                <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Active</span>
+              </div>
+              <p class="text-sm text-zinc-500 mt-1">100,000 template msgs · 15,000 contacts · 5,000 AI sessions</p>
+              <p class="text-xs text-zinc-400 mt-0.5">Next renewal: <span class="font-medium text-zinc-700">April 1, 2026</span></p>
+            </div>
+            <div class="text-right">
+              <p class="text-2xl font-bold" style="color:#0e5c32">$299<span class="text-sm font-normal text-zinc-400">/mo</span></p>
+              <div class="flex items-center space-x-2 mt-2">
+                <button class="text-xs border rounded-md px-3 py-1.5 text-white btn-primary" style="border-color:#0e5c32">Change Plan</button>
+                <button class="text-xs border border-red-200 rounded-md px-3 py-1.5 hover:bg-red-50 text-red-600">Cancel Plan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+            <div class="px-5 py-4 border-b flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-zinc-900">Payment Method</h2>
+              <button class="text-xs badge-gray px-3 py-1.5 rounded-md font-medium hover:bg-zinc-200">+ Add Card</button>
+            </div>
+            <div class="divide-y divide-zinc-100">
+              <!-- Card row (default) -->
+              <div class="flex items-center px-5 py-3">
+                <div class="w-10 h-7 bg-blue-600 rounded flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-4 text-white" viewBox="0 0 32 20" fill="currentColor"><rect width="32" height="20" rx="3" fill="#1a56db"/><rect x="0" y="6" width="32" height="6" fill="#fff" fill-opacity=".3"/></svg>
+                </div>
+                <div class="ml-3 flex-1">
+                  <p class="text-sm font-medium text-zinc-800">Visa ending in <span class="font-bold">4242</span></p>
+                  <p class="text-xs text-zinc-400">Expires 09 / 2027</p>
+                </div>
+                <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium mr-2">Default</span>
+                <button class="text-xs text-zinc-400 hover:text-red-500">Remove</button>
+              </div>
+              <!-- Second card -->
+              <div class="flex items-center px-5 py-3">
+                <div class="w-10 h-7 bg-orange-500 rounded flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="12" r="7"/><circle cx="16" cy="12" r="7" fill-opacity=".6"/></svg>
+                </div>
+                <div class="ml-3 flex-1">
+                  <p class="text-sm font-medium text-zinc-800">Mastercard ending in <span class="font-bold">1881</span></p>
+                  <p class="text-xs text-zinc-400">Expires 03 / 2029</p>
+                </div>
+                <button class="text-xs text-zinc-500 hover:text-zinc-900 mr-3">Set Default</button>
+                <button class="text-xs text-zinc-400 hover:text-red-500">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stripe Subscription Details -->
+          <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+            <div class="px-5 py-4 border-b">
+              <h2 class="text-sm font-semibold text-zinc-900">Subscription Details</h2>
+              
+            </div>
+            <div class="divide-y divide-zinc-100 text-sm">
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Subscription ID</span>
+                <span class="font-mono text-xs text-zinc-700 bg-zinc-50 border border-zinc-200 rounded px-2 py-0.5">sub_1Qa9kRGDq7xAB12345</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Customer ID</span>
+                <span class="font-mono text-xs text-zinc-700 bg-zinc-50 border border-zinc-200 rounded px-2 py-0.5">cus_QpGHjXYZ9876</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Status</span>
+                <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">active</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Plan / Price ID</span>
+                <span class="font-mono text-xs text-zinc-700 bg-zinc-50 border border-zinc-200 rounded px-2 py-0.5">price_1PaGrowth_monthly</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Billing Interval</span>
+                <span class="text-zinc-800 font-medium">Monthly</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Current Period</span>
+                <span class="text-zinc-800 font-medium">Mar 1, 2026 – Apr 1, 2026</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Trial Ends</span>
+                <span class="text-zinc-400">—</span>
+              </div>
+              <div class="flex items-center justify-between px-5 py-3">
+                <span class="text-zinc-500">Cancel at Period End</span>
+                <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">No</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Invoices -->
+          <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+            <div class="px-5 py-4 border-b flex items-center justify-between">
+              <div>
+                <h2 class="text-sm font-semibold text-zinc-900">Invoices</h2>
+                <p class="text-xs text-zinc-500 mt-0.5">Your past billing statements.</p>
+              </div>
+              <button class="text-xs text-blue-600 hover:underline">Download All</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="border-b bg-zinc-50">
+                  <tr>
+                    <th class="text-left px-5 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Invoice #</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Period</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Amount</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Status</th>
+                    <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Date</th>
+                    <th class="px-4 py-3"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100">
+                  <tr class="hover:bg-stone-50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-03</td>
+                    <td class="px-4 py-3 text-zinc-700">Mar 1 – Apr 1</td>
+                    <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                    <td class="px-4 py-3"><span class="badge-yellow text-xs px-2 py-0.5 rounded-full font-medium">Upcoming</span></td>
+                    <td class="px-4 py-3 text-zinc-500">Apr 1, 2026</td>
+                    <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Preview</a></td>
+                  </tr>
+                  <tr class="hover:bg-stone-50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-02</td>
+                    <td class="px-4 py-3 text-zinc-700">Feb 1 – Mar 1</td>
+                    <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                    <td class="px-4 py-3"><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Paid</span></td>
+                    <td class="px-4 py-3 text-zinc-500">Mar 1, 2026</td>
+                    <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Download</a></td>
+                  </tr>
+                  <tr class="hover:bg-stone-50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-01</td>
+                    <td class="px-4 py-3 text-zinc-700">Jan 1 – Feb 1</td>
+                    <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                    <td class="px-4 py-3"><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Paid</span></td>
+                    <td class="px-4 py-3 text-zinc-500">Feb 1, 2026</td>
+                    <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Download</a></td>
+                  </tr>
+                  <tr class="hover:bg-stone-50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2025-12</td>
+                    <td class="px-4 py-3 text-zinc-700">Dec 1 – Jan 1</td>
+                    <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                    <td class="px-4 py-3"><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Paid</span></td>
+                    <td class="px-4 py-3 text-zinc-500">Jan 1, 2026</td>
+                    <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Download</a></td>
+                  </tr>
+                  <tr class="hover:bg-stone-50 transition-colors">
+                    <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2025-11</td>
+                    <td class="px-4 py-3 text-zinc-700">Nov 1 – Dec 1</td>
+                    <td class="px-4 py-3 font-semibold text-zinc-900">$149.00</td>
+                    <td class="px-4 py-3"><span class="badge-red text-xs px-2 py-0.5 rounded-full font-medium">Overdue</span></td>
+                    <td class="px-4 py-3 text-zinc-500">Dec 1, 2025</td>
+                    <td class="px-4 py-3 text-right space-x-2">
+                      <a href="#" class="text-xs text-blue-600 hover:underline">Pay Now</a>
+                      <a href="#" class="text-xs text-zinc-400 hover:underline">Download</a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          </div><!-- /sub-view-active -->
+
+          <!-- ── PAYMENT FAILED STATE ── -->
+          <div id="sub-view-failed" class="space-y-6 hidden">
+
+            <!-- Payment error alert card -->
+            <div class="bg-red-50 border border-red-200 rounded-xl p-5">
+              <div class="flex items-start gap-3">
+                <div class="shrink-0 mt-0.5">
+                  <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm font-semibold text-red-800 mb-2">Payment Failed</p>
+                  <div class="space-y-1.5 text-xs text-red-700">
+                    <p><span class="font-semibold">Message:</span> Your card has insufficient funds.</p>
+                    <p><span class="font-semibold">Error Code:</span> <code class="font-mono bg-red-100 px-1 py-0.5 rounded">card_declined</code></p>
+                    <p><span class="font-semibold">Decline Reason:</span> <code class="font-mono bg-red-100 px-1 py-0.5 rounded">insufficient_funds</code></p>
+                    <p><span class="font-semibold">Charge ID:</span> <code class="font-mono bg-red-100 px-1 py-0.5 rounded">ch_3TAV7DH8KIS4tqaK0iqh8a6v</code></p>
+                  </div>
+                  <div class="flex items-center gap-2 mt-4">
+                    <button class="text-xs font-semibold text-white bg-red-600 hover:bg-red-700 transition-colors px-4 py-1.5 rounded-md">Retry Payment</button>
+                    <button class="text-xs font-semibold text-red-700 border border-red-300 bg-white hover:bg-red-50 transition-colors px-4 py-1.5 rounded-md">Update Card</button>
+                    <a href="#" class="text-xs text-red-500 hover:underline ml-1">Learn more →</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plan card — past due -->
+            <div class="bg-white rounded-xl border border-red-200 shadow-sm p-6 flex items-center justify-between gap-4 flex-wrap">
+              <div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-base font-bold text-zinc-900">Growth Plan</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;">Past Due</span>
+                </div>
+                <p class="text-sm text-zinc-500 mt-1">100,000 template msgs · 15,000 contacts · 5,000 AI sessions</p>
+                <p class="text-xs text-red-500 mt-0.5 font-medium">Service may be suspended if payment is not resolved by Apr 5, 2026.</p>
+              </div>
+              <div class="text-right">
+                <p class="text-2xl font-bold text-red-600">$299<span class="text-sm font-normal text-zinc-400">/mo</span></p>
+                <div class="flex items-center space-x-2 mt-2">
+                  <button class="text-xs border rounded-md px-3 py-1.5 text-white bg-red-600 border-red-600 hover:bg-red-700">Retry Payment</button>
+                  <button class="text-xs border border-zinc-200 rounded-md px-3 py-1.5 text-zinc-600 hover:bg-zinc-50">Update Card</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Payment Method — failed card highlighted -->
+            <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+              <div class="px-5 py-4 border-b flex items-center justify-between">
+                <h2 class="text-sm font-semibold text-zinc-900">Payment Method</h2>
+                <button class="text-xs badge-gray px-3 py-1.5 rounded-md font-medium hover:bg-zinc-200">+ Add Card</button>
+              </div>
+              <div class="divide-y divide-zinc-100">
+                <!-- Failed card row -->
+                <div class="flex items-center px-5 py-3 bg-red-50">
+                  <div class="w-10 h-7 bg-blue-600 rounded flex items-center justify-center shrink-0 ring-2 ring-red-400 ring-offset-1">
+                    <svg class="w-6 h-4 text-white" viewBox="0 0 32 20" fill="currentColor"><rect width="32" height="20" rx="3" fill="#1a56db"/><rect x="0" y="6" width="32" height="6" fill="#fff" fill-opacity=".3"/></svg>
+                  </div>
+                  <div class="ml-3 flex-1">
+                    <p class="text-sm font-medium text-zinc-800">Visa ending in <span class="font-bold">4242</span></p>
+                    <p class="text-xs text-red-500 font-medium">Payment failed · Insufficient funds</p>
+                  </div>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium mr-2" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;">Failed</span>
+                  <button class="text-xs text-red-500 hover:text-red-700 font-medium">Retry</button>
+                </div>
+                <!-- Second card -->
+                <div class="flex items-center px-5 py-3">
+                  <div class="w-10 h-7 bg-orange-500 rounded flex items-center justify-center shrink-0">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="12" r="7"/><circle cx="16" cy="12" r="7" fill-opacity=".6"/></svg>
+                  </div>
+                  <div class="ml-3 flex-1">
+                    <p class="text-sm font-medium text-zinc-800">Mastercard ending in <span class="font-bold">1881</span></p>
+                    <p class="text-xs text-zinc-400">Expires 03 / 2029</p>
+                  </div>
+                  <button class="text-xs text-emerald-600 hover:text-emerald-700 font-semibold mr-3">Set as Default & Retry</button>
+                  <button class="text-xs text-zinc-400 hover:text-red-500">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stripe Subscription Details — past_due -->
+            <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+              <div class="px-5 py-4 border-b">
+                <h2 class="text-sm font-semibold text-zinc-900">Subscription Details</h2>
+                 
+              </div>
+              <div class="divide-y divide-zinc-100 text-sm">
+                              <div class="flex items-center justify-between px-5 py-3">
+                  <span class="text-zinc-500">Status</span>
+                  <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;">past_due</span>
+                </div>
+                <div class="flex items-center justify-between px-5 py-3"><span class="text-zinc-500">Plan / Price ID</span><span class="font-mono text-xs text-zinc-700 bg-zinc-50 border border-zinc-200 rounded px-2 py-0.5">price_1PaGrowth_monthly</span></div>
+                <div class="flex items-center justify-between px-5 py-3"><span class="text-zinc-500">Billing Interval</span><span class="text-zinc-800 font-medium">Monthly</span></div>
+                <div class="flex items-center justify-between px-5 py-3"><span class="text-zinc-500">Current Period</span><span class="text-zinc-800 font-medium">Mar 1, 2026 – Apr 1, 2026</span></div>
+                <div class="flex items-center justify-between px-5 py-3">
+                  <span class="text-zinc-500">Last Payment Attempt</span>
+                  <span class="text-red-600 font-medium text-xs">Mar 25, 2026 · Failed</span>
+                </div>
+                <div class="flex items-center justify-between px-5 py-3">
+                  <span class="text-zinc-500">Next Retry</span>
+                  <span class="text-zinc-800 font-medium text-xs">Mar 28, 2026 · Automatic</span>
+                </div>
+                <div class="flex items-center justify-between px-5 py-3"><span class="text-zinc-500">Cancel at Period End</span><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">No</span></div>
+              </div>
+            </div>
+
+            <!-- Invoices — current one failed -->
+            <div class="bg-white rounded-xl border border-zinc-200 shadow-sm">
+              <div class="px-5 py-4 border-b flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-semibold text-zinc-900">Invoices</h2>
+                  <p class="text-xs text-zinc-500 mt-0.5">Your past billing statements.</p>
+                </div>
+                <button class="text-xs text-blue-600 hover:underline">Download All</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                  <thead class="border-b bg-zinc-50">
+                    <tr>
+                      <th class="text-left px-5 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Invoice #</th>
+                      <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Period</th>
+                      <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Amount</th>
+                      <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Status</th>
+                      <th class="text-left px-4 py-3 text-xs font-semibold text-zinc-500 uppercase tracking-wide">Date</th>
+                      <th class="px-4 py-3"></th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-100">
+                    <tr class="bg-red-50">
+                      <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-03</td>
+                      <td class="px-4 py-3 text-zinc-700">Mar 1 – Apr 1</td>
+                      <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                      <td class="px-4 py-3"><span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:#fee2e2;color:#991b1b;border:1px solid #fecaca;">Payment Failed</span></td>
+                      <td class="px-4 py-3 text-zinc-500">Mar 25, 2026</td>
+                      <td class="px-4 py-3 text-right space-x-3">
+                        <a href="#" class="text-xs font-semibold text-white bg-red-600 hover:bg-red-700 px-3.5 py-1 rounded-md whitespace-nowrap">Pay Now</a>
+                      </td>
+                    </tr>
+                    <tr class="hover:bg-stone-50 transition-colors">
+                      <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-02</td>
+                      <td class="px-4 py-3 text-zinc-700">Feb 1 – Mar 1</td>
+                      <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                      <td class="px-4 py-3"><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Paid</span></td>
+                      <td class="px-4 py-3 text-zinc-500">Mar 1, 2026</td>
+                      <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Download</a></td>
+                    </tr>
+                    <tr class="hover:bg-stone-50 transition-colors">
+                      <td class="px-5 py-3 font-mono text-xs text-zinc-600">INV-2026-01</td>
+                      <td class="px-4 py-3 text-zinc-700">Jan 1 – Feb 1</td>
+                      <td class="px-4 py-3 font-semibold text-zinc-900">$299.00</td>
+                      <td class="px-4 py-3"><span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Paid</span></td>
+                      <td class="px-4 py-3 text-zinc-500">Feb 1, 2026</td>
+                      <td class="px-4 py-3 text-right"><a href="#" class="text-xs text-blue-600 hover:underline">Download</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div><!-- /sub-view-failed -->
+
+          </div>
+        </div><!-- /tab-subscription -->
+
+      </main>
+    </div>
+  </div>
+
+  <!-- ════════════════════ TAB SWITCHING LOGIC ════════════════════ -->
+  <script>
+    function showTab(tab) {
+      // Panels
+      document.getElementById('tab-usage').classList.add('hidden');
+      document.getElementById('tab-subscription').classList.add('hidden');
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      // Buttons
+      const btnUsage = document.getElementById('tab-btn-usage');
+      const btnSub   = document.getElementById('tab-btn-subscription');
+
+      const active   = 'btn-primary text-white';
+      const inactive = 'text-zinc-500 hover:bg-stone-100';
+
+      btnUsage.className = 'w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ' + (tab === 'usage' ? active : inactive);
+      btnSub.className   = 'w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ' + (tab === 'subscription' ? active : inactive);
+    }
+
+    function setSubState(state) {
+      const isActive = state === 'active';
+      document.getElementById('sub-view-active').classList.toggle('hidden', !isActive);
+      document.getElementById('sub-view-failed').classList.toggle('hidden', isActive);
+
+      const btnActive = document.getElementById('sub-state-active');
+      const btnFailed = document.getElementById('sub-state-failed');
+      const on  = 'px-3 py-1 rounded-md transition-colors bg-white text-zinc-800 shadow-sm';
+      const off = 'px-3 py-1 rounded-md transition-colors text-zinc-500 hover:text-zinc-700';
+      btnActive.className = isActive ? on : off;
+      btnFailed.className = isActive ? off : on;
+    }
+  </script>
+
+</body>
+</html>
