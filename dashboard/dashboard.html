@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeTarseel – Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { DEFAULT: '#0e5c32', light: '#16a34a', bg: '#f5eee9' }
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .nav-active  { background: #0e5c32; color: #fff; }
+    .nav-inactive { color: rgba(255,255,255,0.55); }
+    .nav-hover:hover { background: #27272a; }
+    /* shadcn badge styles */
+    .badge-green  { background:#dcfce7; color:#166534; border:1px solid #bbf7d0; }
+    .badge-yellow { background:#fef9c3; color:#854d0e; border:1px solid #fef08a; }
+    .badge-red    { background:#fee2e2; color:#991b1b; border:1px solid #fecaca; }
+    .badge-blue   { background:#dbeafe; color:#1e40af; border:1px solid #bfdbfe; }
+    .badge-gray   { background:#f4f4f5; color:#3f3f46; border:1px solid #e4e4e7; }
+    /* shadcn button */
+    .btn-primary { background:#0e5c32; color:#fff; transition:background 0.15s ease; }
+    .btn-primary:hover { background:#16a34a; }
+    /* shadcn card */
+    .card { background:#fff; border-radius:0.75rem; border:1px solid #e4e4e7; box-shadow:0 1px 2px 0 rgba(0,0,0,0.05); transition:box-shadow 0.15s ease; }
+    .card:hover { box-shadow:0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05); }
+    .progress-bar { transition: width 0.4s ease; }
+  </style>
+</head>
+<body class="overflow-hidden h-screen flex" style="background:#f5eee9">
+
+  <!-- ════════════════════ APP SHELL ════════════════════ -->
+
+  <!-- Left App Sidebar -->
+  <div class="h-full bg-zinc-950 hidden md:flex flex-col items-center w-20 py-5 space-y-1 overflow-y-auto hide-scrollbar shrink-0">
+    <!-- Logo -->
+    <div class="flex flex-col items-center mb-4">
+      <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center font-bold text-xs" style="color:#0e5c32">WT</div>
+    </div>
+
+    <!-- Nav icons -->
+    <nav class="flex flex-col items-center space-y-0.5 w-full px-2">
+      <!-- Dashboard (active) -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-active text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="text-[10px]">Dashboard</span>
+      </a>
+      <!-- Live Chat -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="text-[10px]">Live Chat</span>
+      </a>
+      <!-- Contacts -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="text-[10px]">Contacts</span>
+      </a>
+      <!-- Templates -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span class="text-[10px]">Templates</span>
+      </a>
+      <!-- Campaigns -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        <span class="text-[10px]">Campaigns</span>
+      </a>
+      <!-- Reports -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+        <span class="text-[10px]">Reports</span>
+      </a>
+      <!-- Agents -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        <span class="text-[10px]">Agents</span>
+      </a>
+      <!-- Flows -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span class="text-[10px]">Flows</span>
+      </a>
+      <!-- Billing -->
+      <a href="../billing/billing.html" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span class="text-[10px]">Billing</span>
+      </a>
+      <!-- Settings -->
+      <a href="#" class="flex flex-col items-center space-y-1 rounded-lg p-2 w-full nav-inactive nav-hover text-center">
+        <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="text-[10px]">Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Main area -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+
+    <!-- Top Header -->
+    <header class="flex items-center justify-between px-6 py-3 border-b bg-white shrink-0">
+      <div class="flex items-center space-x-3">
+        <span class="text-sm font-semibold text-zinc-800">WeTarseel Official</span>
+        <span class="badge-green text-xs px-2 py-0.5 rounded-full font-medium">Quality: Green</span>
+        <span class="badge-blue text-xs px-2 py-0.5 rounded-full font-medium">Tier 2</span>
+        <span class="text-xs text-zinc-300">·</span>
+        <span class="text-xs text-zinc-500 font-mono">+92 300 1234567</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-white" style="background:#0e5c32">AC</div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="px-6 py-2.5 border-b bg-white shrink-0 flex items-center space-x-1.5 text-xs text-zinc-400">
+      <a href="#" class="hover:text-zinc-700 transition-colors">Home</a>
+      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <a href="#" class="hover:text-zinc-700 transition-colors">Acme Corp</a>
+      <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      <span class="text-zinc-700 font-medium">Dashboard</span>
+    </div>
+
+    <!-- Page content -->
+    <main class="flex-1 flex overflow-hidden" style="background:#f5eee9">
+
+      <!-- ── Left: main scrollable content ── -->
+      <div class="flex-1 overflow-y-auto hide-scrollbar p-6 space-y-5">
+
+      <!-- ── 1. Welcome row ── -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h1 class="text-lg font-semibold text-zinc-900">Hey Murtaza, Welcome to WeTarseel! 👋</h1>
+          <p class="text-sm text-zinc-500 mt-0.5">Your business phone number is <span class="font-medium text-zinc-700 font-mono">+92 300 1234567</span></p>
+        </div>
+        <button class="flex items-center gap-2 text-xs font-medium text-zinc-500 border border-zinc-200 bg-white rounded-lg px-3 py-2 hover:bg-zinc-50 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Refresh updates
+        </button>
+      </div>
+
+      <!-- ── 2. Setup Cards (shown for incomplete onboarding) ── -->
+      <div class="grid gap-3 md:grid-cols-2">
+        <!-- WhatsApp Business Setup -->
+        <div class="rounded-xl p-5 text-white relative overflow-hidden" style="background:#075E54">
+          <div class="absolute inset-0 opacity-10" style="background:radial-gradient(circle at 80% 20%,#fff 0%,transparent 70%)"></div>
+          <div class="relative">
+            <div class="flex items-center gap-2.5 mb-3">
+              <div class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654A11.882 11.882 0 0012.05 23.999h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0012.05 0z"/></svg>
+              </div>
+              <span class="text-sm font-semibold">Set up WhatsApp Business</span>
+            </div>
+            <p class="text-xs text-white/80 leading-relaxed mb-4">Connect your WhatsApp Business API to start sending messages, campaigns, and automations.</p>
+            <button class="text-xs font-semibold bg-white rounded-md px-4 py-1.5 hover:bg-white/90 transition-colors" style="color:#075E54">Get Started →</button>
+          </div>
+        </div>
+
+        <!-- Marketing Messages API (MMLite) Setup -->
+        <div class="rounded-xl p-5 border relative overflow-hidden" style="background:linear-gradient(135deg,#dbeafe,#eff6ff);border-color:#bfdbfe">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <span class="text-sm font-semibold text-blue-900">Marketing Messages API</span>
+            <span class="text-[10px] font-semibold bg-blue-200 text-blue-800 px-2 py-0.5 rounded-full">Eligible</span>
+          </div>
+          <p class="text-xs text-blue-700 leading-relaxed mb-4">You're eligible for Meta's Marketing Messages API. Enable performance-based campaigns with pay-per-click billing.</p>
+          <button class="text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 rounded-md px-4 py-1.5 transition-colors">Enable Now →</button>
+        </div>
+      </div>
+
+      <!-- ── 3. Status Cards (2-col) ── -->
+      <div class="grid gap-4 md:grid-cols-2">
+
+        <!-- LEFT: Business Status -->
+        <div class="card p-5 space-y-3">
+          <h2 class="text-sm font-semibold text-zinc-900">Business Status</h2>
+
+          <!-- WhatsApp Live -->
+          <div class="flex items-center justify-between bg-green-50 border border-green-200 rounded-lg px-4 py-2.5">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12.05 0C5.495 0 .157 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654A11.882 11.882 0 0012.05 24h.005c6.554 0 11.89-5.335 11.893-11.892A11.821 11.821 0 0012.05 0z"/></svg>
+              <span class="text-xs font-medium text-green-800">WhatsApp Business API</span>
+            </div>
+            <span class="text-[11px] font-semibold text-white bg-green-500 px-2 py-0.5 rounded-full">Live</span>
+          </div>
+
+          <!-- Verification rows -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-50 border border-zinc-100">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.41 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l1-1a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span class="text-xs text-zinc-600">Phone Number</span>
+              </div>
+              <span class="badge-green text-[11px] px-2 py-0.5 rounded-full font-medium">Verified</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-50 border border-zinc-100">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+                <span class="text-xs text-zinc-600">Display Name</span>
+              </div>
+              <span class="badge-green text-[11px] px-2 py-0.5 rounded-full font-medium">Approved</span>
+            </div>
+            <div class="flex items-center justify-between px-3 py-2 rounded-lg bg-zinc-50 border border-zinc-100">
+              <div class="flex items-center gap-2">
+                <svg class="w-3.5 h-3.5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+                <span class="text-xs text-zinc-600">Business Verification (Meta)</span>
+              </div>
+              <span class="badge-yellow text-[11px] px-2 py-0.5 rounded-full font-medium">Pending</span>
+            </div>
+          </div>
+
+          <!-- MMLite onboarded -->
+          <div class="flex items-center justify-between rounded-lg bg-blue-50 border border-blue-100 px-4 py-2.5">
+            <div class="flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span class="text-xs font-medium text-blue-800">Marketing Messages API</span>
+            </div>
+            <span class="text-[11px] font-semibold text-white bg-blue-600 px-2 py-0.5 rounded-full">Onboarded</span>
+          </div>
+
+          <!-- Messaging limits increased -->
+          <div class="rounded-lg border px-4 py-3" style="background:linear-gradient(135deg,#f0fdf4,#ecfdf5);border-color:#bbf7d0">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-green-800">Messaging Limits Increased 🎉</span>
+              <span class="text-[10px] text-green-600 font-medium">2 days ago</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-center">
+                <p class="text-[10px] text-zinc-400 font-medium uppercase tracking-wide">Previous</p>
+                <p class="text-sm font-bold text-zinc-500">1,000/day</p>
+              </div>
+              <svg class="w-4 h-4 text-green-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <div class="text-center">
+                <p class="text-[10px] text-zinc-400 font-medium uppercase tracking-wide">New Limit</p>
+                <p class="text-sm font-bold text-green-700">10,000/day</p>
+              </div>
+              <span class="ml-auto text-[11px] font-bold bg-green-100 text-green-700 border border-green-200 px-2 py-0.5 rounded-full">↑ 900%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Connected Social Accounts -->
+        <div class="card p-5">
+          <h2 class="text-sm font-semibold text-zinc-900 mb-4">Connected Social Accounts</h2>
+          <div class="space-y-2.5">
+            <!-- WhatsApp -->
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-green-50 border border-green-100">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:#dcfce7">
+                <svg class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12.05 0C5.495 0 .157 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654A11.882 11.882 0 0012.05 24h.005c6.554 0 11.89-5.335 11.893-11.892A11.821 11.821 0 0012.05 0z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-medium text-zinc-800">WhatsApp Business</p>
+                <p class="text-[10px] text-green-600 font-medium">+92 300 1234567 · Live</p>
+              </div>
+              <span class="badge-green text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0">Connected</span>
+            </div>
+            <!-- Facebook -->
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg border" style="background:#eff6ff;border-color:#dbeafe">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-blue-100">
+                <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-medium text-zinc-800">Facebook Page</p>
+                <p class="text-[10px] text-blue-600 font-medium">Acme Corp Official</p>
+              </div>
+              <span class="badge-blue text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0">Connected</span>
+            </div>
+            <!-- Instagram -->
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg border" style="background:#fdf2f8;border-color:#fbcfe8">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,#ec4899,#a855f7)">
+                <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-medium text-zinc-800">Instagram Business</p>
+                <p class="text-[10px] text-pink-500 font-medium">@acmecorpofficial</p>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0" style="background:#fce7f3;color:#9d174d;border:1px solid #fbcfe8;">Connected</span>
+            </div>
+            <!-- TikTok (not connected) -->
+            <div class="flex items-center gap-3 px-4 py-3 rounded-lg bg-zinc-50 border border-zinc-100">
+              <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-zinc-100">
+                <svg class="w-4 h-4 text-zinc-500" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.77 1.52V6.78a4.85 4.85 0 0 1-1-.09z"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="text-xs font-medium text-zinc-800">TikTok Business</p>
+                <p class="text-[10px] text-zinc-400">Not connected</p>
+              </div>
+              <button class="text-[11px] font-medium text-zinc-500 border border-zinc-200 bg-white rounded-md px-2.5 py-1 hover:bg-zinc-50 shrink-0 whitespace-nowrap">Connect</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── 4. Audio Transcription Upgrade Banner ── -->
+      <div class="card px-5 py-4 flex items-center justify-between gap-4 cursor-pointer">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <div>
+            <p class="text-sm font-semibold text-zinc-900">Upgrade to Audio Transcription</p>
+            <p class="text-xs text-zinc-500 mt-0.5">Automatically transcribe voice messages in your live chat conversations with AI.</p>
+          </div>
+        </div>
+        <button class="shrink-0 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors px-4 py-1.5 rounded-md whitespace-nowrap">Request Upgrade</button>
+      </div>
+
+      <!-- ── 5. QR Code + Quick Stats ── -->
+      <div class="grid gap-4 md:grid-cols-3">
+
+        <!-- QR Card -->
+        <div class="card p-5 flex flex-col items-center text-center">
+          <p class="text-sm font-semibold text-zinc-900 mb-0.5">WhatsApp QR Code</p>
+          <p class="text-xs text-zinc-400 mb-4">Scan to start a conversation</p>
+          <div class="p-3 border-2 border-zinc-200 rounded-xl inline-block bg-white">
+            <svg width="112" height="112" viewBox="0 0 112 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Top-left finder -->
+              <rect x="4" y="4" width="32" height="32" rx="4" fill="#18181b"/>
+              <rect x="9" y="9" width="22" height="22" rx="2" fill="white"/>
+              <rect x="14" y="14" width="12" height="12" rx="1" fill="#18181b"/>
+              <!-- Top-right finder -->
+              <rect x="76" y="4" width="32" height="32" rx="4" fill="#18181b"/>
+              <rect x="81" y="9" width="22" height="22" rx="2" fill="white"/>
+              <rect x="86" y="14" width="12" height="12" rx="1" fill="#18181b"/>
+              <!-- Bottom-left finder -->
+              <rect x="4" y="76" width="32" height="32" rx="4" fill="#18181b"/>
+              <rect x="9" y="81" width="22" height="22" rx="2" fill="white"/>
+              <rect x="14" y="86" width="12" height="12" rx="1" fill="#18181b"/>
+              <!-- Data modules -->
+              <rect x="44" y="4" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="56" y="4" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="64" y="4" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="14" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="64" y="14" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="50" y="20" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="26" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="58" y="26" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="4" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="14" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="26" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="4" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="20" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="32" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="10" y="62" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="26" y="62" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="56" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="68" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="50" y="50" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="64" y="50" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="68" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="56" y="62" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="68" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="62" y="68" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="76" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="88" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="100" y="44" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="82" y="50" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="76" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="94" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="106" y="56" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="82" y="62" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="100" y="62" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="76" y="68" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="56" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="68" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="50" y="82" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="88" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="62" y="88" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="50" y="94" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="68" y="94" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="44" y="100" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="58" y="100" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="76" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="94" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="106" y="76" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="82" y="82" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="100" y="82" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="76" y="88" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="88" y="88" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="82" y="100" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="100" y="100" width="6" height="6" rx="1" fill="#18181b"/>
+              <rect x="106" y="106" width="6" height="6" rx="1" fill="#18181b"/>
+            </svg>
+          </div>
+          <p class="text-[10px] text-zinc-400 font-mono mt-3">+92 300 1234567</p>
+          <button class="mt-2 text-xs text-indigo-600 hover:underline font-medium">Download QR</button>
+        </div>
+
+        <!-- Quick Stats (2 cols inside) -->
+        <div class="md:col-span-2 grid grid-cols-2 gap-3 content-start">
+
+          <!-- Messages Sent Today -->
+          <div class="card p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-6 h-6 rounded-md bg-green-50 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5" style="color:#0e5c32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 4.69 13 19.5 19.5 0 0 1 1.61 4.41 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.18 6.18l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <p class="text-xs text-zinc-400 font-medium">Messages Sent Today</p>
+            </div>
+            <p class="text-2xl font-bold text-zinc-900">3,241</p>
+            <p class="text-[11px] mt-1 font-medium" style="color:#16a34a">↑ 12% vs yesterday</p>
+          </div>
+
+          <!-- New Contacts Today -->
+          <div class="card p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-6 h-6 rounded-md bg-blue-50 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+              </div>
+              <p class="text-xs text-zinc-400 font-medium">New Contacts Today</p>
+            </div>
+            <p class="text-2xl font-bold text-zinc-900">184</p>
+            <p class="text-[11px] mt-1 font-medium" style="color:#16a34a">↑ 23% vs yesterday <span class="text-zinc-400 font-normal">(149)</span></p>
+          </div>
+
+          <!-- Agents Online -->
+          <div class="card p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-6 h-6 rounded-md bg-amber-50 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+              </div>
+              <p class="text-xs text-zinc-400 font-medium">Agents Online Today</p>
+            </div>
+            <div class="flex items-end gap-2">
+              <p class="text-2xl font-bold text-zinc-900">6</p>
+              <p class="text-sm text-zinc-400 mb-0.5">/ 9 total</p>
+            </div>
+            <div class="flex items-center gap-1 mt-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
+              <span class="text-[11px] text-emerald-600 font-medium">6 online</span>
+              <span class="text-zinc-300 mx-1">·</span>
+              <span class="w-1.5 h-1.5 rounded-full bg-zinc-300 inline-block"></span>
+              <span class="text-[11px] text-zinc-400">3 offline</span>
+            </div>
+          </div>
+
+          <!-- Orders Confirmed Today (tag-based widget) -->
+          <div class="card p-4 relative">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-6 h-6 rounded-md bg-violet-50 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-violet-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+              </div>
+              <p class="text-xs text-zinc-400 font-medium">Orders Confirmed Today</p>
+              <!-- Tag config indicator -->
+              <span class="ml-auto text-[10px] font-medium text-violet-500 bg-violet-50 border border-violet-100 px-1.5 py-0.5 rounded flex items-center gap-1 shrink-0">
+                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Tag: order_confirmed
+              </span>
+            </div>
+            <p class="text-2xl font-bold text-zinc-900">37</p>
+            <p class="text-[11px] mt-1 font-medium" style="color:#16a34a">↑ 8% vs yesterday <span class="text-zinc-400 font-normal">(34)</span></p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── 6. Recent Campaign Performances ── -->
+      <div>
+        <h2 class="text-xl font-bold text-zinc-900 mb-3">Recent Campaign Performances</h2>
+        <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+
+          <!-- Campaign 1 – Sent -->
+          <a href="#" class="card p-5 block" style="text-decoration:none">
+            <div class="flex items-start justify-between mb-3 gap-2">
+              <p class="text-sm font-semibold text-zinc-800 truncate">Eid Sale Announcement</p>
+              <span class="badge-green text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0">Sent</span>
+            </div>
+            <p class="text-3xl font-bold text-zinc-900">68<span class="text-lg text-zinc-400 font-normal">%</span></p>
+            <p class="text-xs text-zinc-400 mt-0.5 mb-3">Read rate</p>
+            <div class="h-1.5 rounded-full bg-zinc-100 overflow-hidden mb-3">
+              <div class="h-full rounded-full progress-bar" style="width:94%;background:#0e5c32"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-center border-t border-zinc-100 pt-3">
+              <div>
+                <p class="text-xs font-bold text-zinc-800">23%</p>
+                <p class="text-[10px] text-zinc-400">Replied</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-800">94%</p>
+                <p class="text-[10px] text-zinc-400">Delivered</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-800">8,420</p>
+                <p class="text-[10px] text-zinc-400">Sent</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Campaign 2 – Running -->
+          <a href="#" class="card p-5 block" style="text-decoration:none">
+            <div class="flex items-start justify-between mb-3 gap-2">
+              <p class="text-sm font-semibold text-zinc-800 truncate">New Product Launch</p>
+              <span class="badge-blue text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0">Running</span>
+            </div>
+            <p class="text-3xl font-bold text-zinc-900">41<span class="text-lg text-zinc-400 font-normal">%</span></p>
+            <p class="text-xs text-zinc-400 mt-0.5 mb-3">Read rate</p>
+            <div class="h-1.5 rounded-full bg-zinc-100 overflow-hidden mb-3">
+              <div class="h-full rounded-full progress-bar" style="width:78%;background:#6366f1"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-center border-t border-zinc-100 pt-3">
+              <div>
+                <p class="text-xs font-bold text-zinc-800">11%</p>
+                <p class="text-[10px] text-zinc-400">Replied</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-800">78%</p>
+                <p class="text-[10px] text-zinc-400">Delivered</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-800">3,150</p>
+                <p class="text-[10px] text-zinc-400">Sent</p>
+              </div>
+            </div>
+          </a>
+
+          <!-- Campaign 3 – Scheduled -->
+          <a href="#" class="card p-5 block" style="text-decoration:none">
+            <div class="flex items-start justify-between mb-3 gap-2">
+              <p class="text-sm font-semibold text-zinc-800 truncate">Customer Re-engagement</p>
+              <span class="badge-yellow text-[11px] px-2 py-0.5 rounded-full font-medium shrink-0">Scheduled</span>
+            </div>
+            <p class="text-3xl font-bold text-zinc-400">—</p>
+            <p class="text-xs text-zinc-400 mt-0.5 mb-3">Starts Apr 2, 2026</p>
+            <div class="h-1.5 rounded-full bg-zinc-100 overflow-hidden mb-3">
+              <div class="h-full rounded-full" style="width:0%;background:#f59e0b"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1 text-center border-t border-zinc-100 pt-3">
+              <div>
+                <p class="text-xs font-bold text-zinc-400">—</p>
+                <p class="text-[10px] text-zinc-400">Replied</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-400">—</p>
+                <p class="text-[10px] text-zinc-400">Delivered</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-zinc-800">6,800</p>
+                <p class="text-[10px] text-zinc-400">Recipients</p>
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      </div><!-- /left content -->
+
+      <!-- ── Right: Announcements & Notices ── -->
+      <!-- Wrapper is relative so the toggle button (absolute) isn't clipped -->
+      <div class="relative flex shrink-0">
+        <!-- Collapse toggle — sits on the left border of the panel -->
+        <button id="ann-toggle" onclick="toggleAnnouncements()" title="Toggle announcements"
+          class="absolute left-0 -translate-x-1/2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 rounded-full bg-white border flex items-center justify-center shadow-sm hover:bg-zinc-50 transition-colors"
+          style="border-color:#e4e4e7">
+          <svg id="ann-chevron" class="w-3.5 h-3.5 text-zinc-500 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+
+      <aside id="ann-panel" class="shrink-0 border-l bg-white overflow-hidden flex flex-col transition-all duration-300" style="border-color:#e4e4e7;width:18rem">
+        <!-- Header -->
+        <div class="px-4 py-3.5 border-b flex items-center justify-between sticky top-0 bg-white z-10 min-w-[18rem]" style="border-color:#e4e4e7">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="text-sm font-semibold text-zinc-900">Announcements</span>
+          </div>
+          <span class="text-[11px] font-semibold bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center shrink-0">3</span>
+        </div>
+
+        <div class="flex-1 p-4 space-y-3 overflow-y-auto hide-scrollbar min-w-[18rem]">
+
+          <!-- Notice: System Maintenance -->
+          <div class="rounded-xl border border-amber-200 bg-amber-50 p-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <p class="text-xs font-semibold text-amber-900">Scheduled Maintenance</p>
+                  <span class="text-[10px] text-amber-600 font-medium shrink-0">2h ago</span>
+                </div>
+                <p class="text-[11px] text-amber-700 leading-relaxed">Platform maintenance scheduled for <strong>Mar 28, 2026 2:00–4:00 AM UTC</strong>. Message delivery may be delayed.</p>
+                <a href="#" class="text-[11px] text-amber-600 font-semibold hover:underline mt-1.5 block">View details →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Announcement: New Feature -->
+          <div class="rounded-xl border p-3.5" style="border-color:#dbeafe;background:#eff6ff">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-blue-100 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <p class="text-xs font-semibold text-blue-900">New Feature: AI Flows</p>
+                  <span class="text-[10px] text-blue-500 font-medium shrink-0">1d ago</span>
+                </div>
+                <p class="text-[11px] text-blue-700 leading-relaxed">Build automated conversation flows with AI decision nodes. Now available on Growth and above plans.</p>
+                <a href="#" class="text-[11px] text-blue-600 font-semibold hover:underline mt-1.5 block">Try it now →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Announcement: Limit Upgrade -->
+          <div class="rounded-xl border p-3.5" style="border-color:#bbf7d0;background:#f0fdf4">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-green-100 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <p class="text-xs font-semibold text-green-900">Messaging Limits Upgraded</p>
+                  <span class="text-[10px] text-green-600 font-medium shrink-0">2d ago</span>
+                </div>
+                <p class="text-[11px] text-green-700 leading-relaxed">Your daily messaging limit has been increased from <strong>1,000 → 10,000</strong> messages per day.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div class="flex items-center gap-2 py-1">
+            <div class="flex-1 h-px bg-zinc-100"></div>
+            <span class="text-[10px] text-zinc-400 font-medium uppercase tracking-wide">Notices</span>
+            <div class="flex-1 h-px bg-zinc-100"></div>
+          </div>
+
+          <!-- Notice: WhatsApp Policy -->
+          <div class="rounded-xl border border-zinc-200 bg-white p-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-zinc-100 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <p class="text-xs font-semibold text-zinc-800">WhatsApp Policy Update</p>
+                  <span class="text-[10px] text-zinc-400 font-medium shrink-0">5d ago</span>
+                </div>
+                <p class="text-[11px] text-zinc-500 leading-relaxed">Meta updated template message pricing effective April 1, 2026. Utility templates are now free for 24h service windows.</p>
+                <a href="#" class="text-[11px] text-zinc-500 font-semibold hover:underline mt-1.5 block">Read more →</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notice: Invoice -->
+          <div class="rounded-xl border border-zinc-200 bg-white p-3.5">
+            <div class="flex items-start gap-2.5">
+              <div class="w-7 h-7 rounded-lg bg-zinc-100 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <p class="text-xs font-semibold text-zinc-800">Invoice Due Apr 1</p>
+                  <span class="text-[10px] font-semibold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded shrink-0">7 days</span>
+                </div>
+                <p class="text-[11px] text-zinc-500 leading-relaxed">Your March invoice (INV-2026-03) for $299.00 is due on April 1, 2026.</p>
+                <a href="../billing/billing.html" class="text-[11px] font-semibold hover:underline mt-1.5 block" style="color:#0e5c32">View invoice →</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+      </div><!-- /ann-wrapper -->
+
+    </main>
+  </div>
+
+<script>
+  function toggleAnnouncements() {
+    const panel = document.getElementById('ann-panel');
+    const chevron = document.getElementById('ann-chevron');
+    const collapsed = panel.style.width === '0px';
+    if (collapsed) {
+      panel.style.width = '18rem';
+      panel.style.borderLeftWidth = '1px';
+      chevron.style.transform = 'rotate(0deg)';
+    } else {
+      panel.style.width = '0px';
+      panel.style.borderLeftWidth = '0px';
+      chevron.style.transform = 'rotate(180deg)';
+    }
+  }
+</script>
+
+</body>
+</html>

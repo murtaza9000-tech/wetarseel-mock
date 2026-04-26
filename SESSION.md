@@ -69,7 +69,8 @@ wetarseel-mock/
 │   ├── contacts-usage.html  ← contacts drill-down detail page
 │   ├── template-usage.html  ← template messages drill-down detail page
 │   └── api-requests-usage.html ← API requests drill-down detail page
-├── dashboard/               ← (empty, next area to build)
+├── dashboard/
+│   └── dashboard.html       ← main dashboard mockup (ACTIVE)
 └── business_setting/        ← (empty, next area to build)
 ```
 
@@ -104,6 +105,25 @@ wetarseel-mock/
 - [x] Established pattern: Sidebar + header breadcrumb + back button + 3 stat cards + bar chart + monthly breakdown table
 - [ ] Not yet updated to latest shadcn badge/card styles (still uses older `.stat-card` with `border-radius:0.5rem`)
 
+### `dashboard/dashboard.html`
+
+- [x] Full app shell: icon sidebar (zinc-950, `w-20`), top header, breadcrumb strip
+- [x] **Layout**: two-column `<main>` — left scrollable content + right announcements panel (`w-72`)
+- [x] **Welcome row** — greeting + business phone number
+- [x] **Setup cards** (2-col grid) — WhatsApp number status, profile completion
+- [x] **Business Status + Social Accounts** (2-col) — verification badge, connected accounts
+- [x] **Audio Transcription banner** — upgrade CTA (violet `#7c3aed`)
+- [x] **QR Code + Quick Stats** (3-col) — QR widget + 4 stat cards:
+  - Messages Sent Today: 3,241 / ↑12%
+  - New Contacts Today: 184 / ↑23% vs yesterday (149)
+  - Agents Online Today: 6/9 with green/gray dot indicators
+  - Orders Confirmed Today: 37 / ↑8% with `Tag: order_confirmed` pill badge
+- [x] **Recent Campaign Performances** (3-col) — 3 campaign cards with progress bars
+- [x] **Announcements & Notices panel** (right sidebar, `w-72`, collapsible)
+  - 5 items: Scheduled Maintenance (amber), AI Flows feature (blue), Messaging Limits upgrade (green), WhatsApp Policy update (gray), Invoice due (gray + amber badge)
+  - Collapsible via chevron toggle button — smooth `width` CSS transition (300ms)
+  - Toggle button sits in a `relative` wrapper div outside the `overflow-hidden` `<aside>` so it's never clipped
+
 ---
 
 ## Pending / Next Tasks
@@ -114,8 +134,10 @@ wetarseel-mock/
 - [ ] More subscription states: `trialing`, `cancelled`, `paused`
 - [ ] Upgrade Plan flow / plan comparison modal
 
-### Dashboard module (`dashboard/`)
-- [ ] Not started — discuss requirements
+### Dashboard module
+- [ ] Live Chat page
+- [ ] Contacts list page
+- [ ] Campaigns list page
 
 ### Business Settings module (`business_setting/`)
 - [ ] Not started — discuss requirements
@@ -142,6 +164,24 @@ function setSubState(state) {
   document.getElementById('sub-view-active').classList.toggle('hidden', !isActive);
   document.getElementById('sub-view-failed').classList.toggle('hidden', isActive);
   // updates pill button styles
+}
+
+// Collapsible announcements panel (dashboard.html)
+// Toggle button lives in a wrapper <div class="relative flex shrink-0"> OUTSIDE the aside
+// so overflow-hidden on the aside doesn't clip the button
+function toggleAnnouncements() {
+  const panel = document.getElementById('ann-panel');
+  const chevron = document.getElementById('ann-chevron');
+  const collapsed = panel.style.width === '0px';
+  if (collapsed) {
+    panel.style.width = '18rem';
+    panel.style.borderLeftWidth = '1px';
+    chevron.style.transform = 'rotate(0deg)';
+  } else {
+    panel.style.width = '0px';
+    panel.style.borderLeftWidth = '0px';
+    chevron.style.transform = 'rotate(180deg)';
+  }
 }
 ```
 
